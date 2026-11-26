@@ -1,16 +1,18 @@
 let mostrarModal = false
 
-function setMostrarModal(valor) {
-    mostrarModal = valor
-
-    function renderModal() {
+function renderModal() {
     const modal = document.getElementById('modal-container')
 
     if (mostrarModal) {
-       modal.classList.remove('hidden')
+        modal.classList.remove('hidden')
     } else {
         modal.classList.add('hidden')
     }
+}
+
+function setMostrarModal(valor) {
+    mostrarModal = valor
+    renderModal()
 }
 
 function abrirModal() {
@@ -20,3 +22,8 @@ function abrirModal() {
 function cerrarModal() {
     setMostrarModal(false)
 }
+
+function addEventListeners() {
+    const abrirBtn = document.getElementById('btn-abrir')
+    const cerrarBtn = document.getElementById('btn-cerrar')
+    renderModal()
